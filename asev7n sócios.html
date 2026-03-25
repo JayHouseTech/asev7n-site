@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- SECURITY: Content Security Policy -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' /cdn-cgi/scripts/ 'nonce-asev7n2025'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<!-- SECURITY: Anti-clickjacking -->
+<meta http-equiv="X-Frame-Options" content="DENY">
+<!-- SECURITY: Referrer Policy -->
+<meta name="referrer" content="no-referrer">
+<!-- SECURITY: Permissions Policy -->
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
+<title>ASev7n — Inteligência Aplicada</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0c;
+    --deep: #0f0f14;
+    --card: #13131a;
+    --border: #1e1e2e;
+    --red: #e02020;
+    --red-glow: rgba(224, 32, 32, 0.18);
+    --blue: #1a6aff;
+    --blue-glow: rgba(26, 106, 255, 0.18);
+    --blue-light: #4d8fff;
+    --white: #f0f0f5;
+    --muted: #6b6b80;
+    --muted2: #9999b0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(10,10,12,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .logo span.a  { color: var(--white); }
+  .logo span.s  { color: var(--blue); }
+  .logo span.e  { color: var(--white); }
+  .logo span.v  { color: var(--red); }
+  .logo span.n  { color: var(--muted2); font-size: 0.85rem; vertical-align: super; }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+  }
+  nav ul li a {
+    color: var(--muted2);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover { color: var(--white); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 140px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 900px; height: 900px;
+    background: radial-gradient(ellipse at center,
+      rgba(26,106,255,0.12) 0%,
+      rgba(224,32,32,0.07) 45%,
+      transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    border: 1px solid rgba(26,106,255,0.35);
+    padding: 6px 16px;
+    border-radius: 40px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 .accent-blue { color: var(--blue); }
+  .hero h1 .accent-red  { color: var(--red); }
+
+  .hero p {
+    margin-top: 28px;
+    font-size: 1.05rem;
+    color: var(--muted2);
+    max-width: 560px;
+    line-height: 1.75;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-cta {
+    margin-top: 52px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    padding: 14px 34px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--muted2);
+    padding: 14px 34px;
+    border-radius: 6px;
+    font-weight: 400;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--muted2); color: var(--white); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0;
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 100px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    color: var(--muted2);
+    font-size: 0.98rem;
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 60px;
+  }
+
+  /* ── ABOUT ── */
+  #sobre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  #sobre .about-visual {
+    position: relative;
+    height: 340px;
+  }
+
+  .about-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    position: absolute;
+  }
+  .about-block:nth-child(1) { top: 0; left: 0; right: 60px; }
+  .about-block:nth-child(2) { bottom: 0; left: 60px; right: 0; background: var(--deep); border-color: rgba(26,106,255,0.3); }
+
+  .about-block .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .about-block .num.red { color: var(--red); }
+  .about-block p { color: var(--muted2); font-size: 0.88rem; line-height: 1.55; }
+
+  /* ── MODELOS ── */
+  #modelos { max-width: 1200px; }
+
+  .model-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .model-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.25s;
+    cursor: pointer;
+  }
+  .model-card:hover { border-color: rgba(26,106,255,0.4); }
+  .model-card.red-accent:hover { border-color: rgba(224,32,32,0.4); }
+
+  .model-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 36px;
+    position: relative;
+  }
+
+  .model-index {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    min-width: 32px;
+  }
+
+  .model-icon {
+    width: 42px; height: 42px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: rgba(26,106,255,0.15); color: var(--blue); }
+  .icon-red  { background: rgba(224,32,32,0.15);  color: var(--red); }
+
+  .model-title-block { flex: 1; }
+  .model-title-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .model-title-block span {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .model-metric {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .model-metric .value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--blue);
+    display: block;
+  }
+  .model-card.red-accent .model-metric .value { color: var(--red); }
+  .model-metric .label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .model-toggle {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0 0 0 16px;
+    transition: color 0.2s, transform 0.3s;
+    line-height: 1;
+  }
+  .model-card.open .model-toggle { transform: rotate(180deg); color: var(--blue); }
+  .model-card.red-accent.open .model-toggle { color: var(--red); }
+
+  .model-body {
+    display: none;
+    padding: 0 36px 36px;
+    border-top: 1px solid var(--border);
+  }
+  .model-card.open .model-body { display: block; }
+
+  .model-body-inner {
+    padding-top: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 48px;
+  }
+
+  .model-section h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 14px;
+  }
+  .model-card.red-accent .model-section h4 { color: var(--red); }
+
+  .model-section p {
+    font-size: 0.88rem;
+    color: var(--muted2);
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  .point-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .point-list li {
+    font-size: 0.87rem;
+    color: var(--muted2);
+    line-height: 1.6;
+    padding-left: 18px;
+    position: relative;
+  }
+  .point-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 9px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+  .model-card.red-accent .point-list li::before { background: var(--red); }
+
+  .metric-box {
+    background: var(--deep);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-top: 8px;
+  }
+  .metric-box .mval {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .model-card.red-accent .metric-box .mval { color: var(--red); }
+  .metric-box .mdesc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .full-width-section {
+    grid-column: 1 / -1;
+  }
+
+  /* ── FEATURED (modelo 4 — por último) ── */
+  .model-card.featured {
+    border-color: rgba(224,32,32,0.35);
+    background: linear-gradient(135deg, #13131a 0%, #180d0d 100%);
+    position: relative;
+    overflow: visible;
+  }
+  .model-card.featured::before {
+    content: 'FOCO ESTRATÉGICO';
+    position: absolute;
+    top: -11px; right: 36px;
+    background: var(--red);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 4px 12px;
+    border-radius: 40px;
+  }
+
+  /* ── PROPOSITO ── */
+  #proposito {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .prop-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .prop-item:hover { border-color: rgba(26,106,255,0.35); transform: translateY(-3px); }
+  .prop-item .p-icon {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .prop-item h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+  .prop-item p { color: var(--muted2); font-size: 0.87rem; line-height: 1.7; }
+
+  /* ── CALL TO ACTION ── */
+  .cta-section {
+    text-align: center;
+    padding: 120px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .cta-section h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+  .cta-section p { color: var(--muted2); margin: 20px auto 48px; max-width: 500px; font-size: 0.98rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  footer p { color: var(--muted); font-size: 0.8rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVO BÁSICO ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav ul { display: none; }
+    section { padding: 70px 24px; }
+    #sobre { grid-template-columns: 1fr; }
+    #sobre .about-visual { display: none; }
+    #proposito { grid-template-columns: 1fr; }
+    .model-body-inner { grid-template-columns: 1fr; }
+    .model-header { flex-wrap: wrap; gap: 12px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <span class="a">A</span><span class="s">S</span><span class="e">e</span><span class="v">v</span><span>7</span><span class="e">n</span>
+  </div>
+  <ul>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#proposito">Proposta</a></li>
+    <li><a href="#modelos">Modelos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-badge">Apresentação Estratégica — Sócios</span>
+  <h1>
+    Inteligência<br>
+    <span class="accent-blue">Aplicada</span> em<br>
+    <span class="accent-red">Escala</span> Real
+  </h1>
+  <p>
+    A ASev7n é uma empresa construída para operar, automatizar e crescer com inteligência artificial como motor central de cada operação.
+  </p>
+  <div class="hero-cta">
+    <a href="#modelos" class="btn-primary">Ver os modelos de negócio</a>
+    <a href="#sobre" class="btn-ghost">Sobre a empresa</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SOBRE -->
+<section id="sobre" style="max-width:1200px;">
+  <div>
+    <span class="section-label">A empresa</span>
+    <h2>O que é a ASev7n</h2>
+    <p class="section-sub">
+      A ASev7n nasce como uma operação multifacetada de negócios baseados em IA — especificamente usando Claude como motor central. Cada modelo de negócio pode funcionar com uma equipe pequena, baixo custo fixo e alto potencial de receita recorrente. A empresa não vende tecnologia por tecnologia — vende resultado aplicado.
+    </p>
+    <p style="color:var(--muted2); font-size:0.88rem; max-width:560px; line-height:1.75;">
+      O mercado brasileiro ainda está no início dessa curva. Empresas de todos os portes precisam de automação, atendimento inteligente e processos mais eficientes — e a maioria ainda não sabe como começar. É exatamente aí que a ASev7n se posiciona.
+    </p>
+  </div>
+  <div class="about-visual">
+    <div class="about-block">
+      <div class="num">22M+</div>
+      <p>empresas no Brasil utilizam o WhatsApp como principal canal de comunicação com seus clientes</p>
+    </div>
+    <div class="about-block">
+      <div class="num red">R$ 1M+</div>
+      <p>faturamento já gerado por ferramentas construídas inteiramente com IA e vibe coding, sem equipe técnica</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROPOSITO -->
+<div style="padding: 80px 60px; max-width:1200px; margin:0 auto;">
+  <span class="section-label reveal">Por que agora</span>
+  <h2 class="reveal">Três razões para começar em 2025</h2>
+  <p class="section-sub reveal">A janela de oportunidade está aberta. Quem se posicionar agora vai colher os resultados por muito tempo.</p>
+  <div id="proposito">
+    <div class="prop-item reveal">
+      <span class="p-icon">—</span>
+      <h3>Mercado sem concorrência real</h3>
+      <p>A maioria das empresas locais sabe que precisa de IA, mas não faz ideia de por onde começar. O espaço para um parceiro especializado é imenso.</p>
+    </div>
+    <div class="prop-item reveal">
+      <span class="p-icon">—</span>
+      <h3>Custo de entrada próximo de zero</h3>
+      <p>Cada modelo de negócio pode ser operado por uma ou duas pessoas, com computador e acesso à internet. Sem estoque, sem grande estrutura.</p>
+    </div>
+    <div class="prop-item reveal">
+      <span class="p-icon">—</span>
+      <h3>Receita recorrente e previsível</h3>
+      <p>Os modelos mais sólidos são mensalidades. O cliente não cancela enquanto o resultado aparecer — e o resultado é mensurável e direto.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MODELOS -->
+<section id="modelos" style="max-width:1200px;">
+  <span class="section-label reveal">7 modelos de negócio</span>
+  <h2 class="reveal">Como a ASev7n vai gerar receita</h2>
+  <p class="section-sub reveal">
+    Cada modelo opera de forma independente e pode ser escalado individualmente. O último modelo desta lista é o foco principal do início das operações.
+  </p>
+
+  <div class="model-grid">
+
+    <!-- MODELO 1 -->
+    <div class="model-card">
+      <div class="model-header">
+        <span class="model-index">01</span>
+        <div class="model-icon icon-blue">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <div class="model-title-block">
+          <h3>Agência de Criativos para Anúncios</h3>
+          <span>Produção automatizada de anúncios com IA</span>
+        </div>
+        <div class="model-metric">
+          <span class="value">R$ 2.000</span>
+          <span class="label">por cliente / mês</span>
+        </div>
+        <button class="model-toggle">&#8964;</button>
+      </div>
+      <div class="model-body">
+        <div class="model-body-inner">
+          <div class="model-section">
+            <h4>O problema que resolve</h4>
+            <p>Empresas locais precisam de anúncios no Instagram, Facebook e Google, mas contratar designer, copywriter e gestor de tráfego é caro e complexo. A ASev7n substitui essa estrutura com IA.</p>
+            <ul class="point-list">
+              <li>Claude analisa o site do cliente, inventário e posicionamento de marca</li>
+              <li>Gera headlines, textos de anúncios, variações para teste A/B e estratégia de segmentação de público</li>
+              <li>Ferramentas externas geram os criativos visuais a partir dos prompts do Claude</li>
+              <li>Automação via N8n envia os anúncios diretamente ao gerenciador de tráfego</li>
+            </ul>
+          </div>
+          <div class="model-section">
+            <h4>Como opera na prática</h4>
+            <ul class="point-list">
+              <li>Montagem de sistema de criação de copy com prompts especializados por nicho (concessionária, dentista, e-commerce etc.)</li>
+              <li>Automação do fluxo de produção e publicação via N8n ou Claude Code</li>
+              <li>Prospecção de clientes feita pelo próprio Claude — análise de empresas locais e geração de abordagens personalizadas</li>
+            </ul>
+            <div class="metric-box">
+              <div class="mval">R$ 2K / mês</div>
+              <div class="mdesc">por cliente. Com 5 clientes: R$ 10.000/mês. Operação possível por uma única pessoa.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODELO 2 -->
+    <div class="model-card">
+      <div class="model-header">
+        <span class="model-index">02</span>
+        <div class="model-icon icon-blue">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="model-title-block">
+          <h3>Produto SaaS com IA (Vibe Coding)</h3>
+          <span>Ferramentas e agentes construídos sem programação tradicional</span>
+        </div>
+        <div class="model-metric">
+          <span class="value">Escalável</span>
+          <span class="label">assinatura ou por tarefa</span>
+        </div>
+        <button class="model-toggle">&#8964;</button>
+      </div>
+      <div class="model-body">
+        <div class="model-body-inner">
+          <div class="model-section">
+            <h4>O que é e por que agora</h4>
+            <p>Vibe Coding é a criação de software conversando com a IA — sem escrever código linha por linha. Claude escreve o código, você descreve o que quer. Isso tornou possível criar produtos digitais sem desenvolvedor.</p>
+            <ul class="point-list">
+              <li>Identifica uma tarefa repetitiva que um grupo específico de pessoas faz todos os dias</li>
+              <li>Claude constrói a ferramenta — a lógica, o código e a interface</li>
+              <li>O produto cobra por assinatura mensal ou por tarefa executada pelo agente</li>
+            </ul>
+          </div>
+          <div class="model-section">
+            <h4>Exemplo real validado</h4>
+            <p>Agente que escaneia plataformas de freelancers, identifica projetos relevantes e envia propostas personalizadas automaticamente. O freelancer assina e recebe o trabalho feito.</p>
+            <ul class="point-list">
+              <li>R$ 100–250/mês por usuário — escalável sem presença do operador</li>
+              <li>O modelo de maior valor no longo prazo: o agente treinado vira ativo da empresa</li>
+              <li>Referência de mercado: ferramenta 100% construída com vibe coding faturou mais de R$ 1 milhão</li>
+            </ul>
+            <div class="metric-box">
+              <div class="mval">R$ 1M+</div>
+              <div class="mdesc">já comprovado no mercado com produto construído inteiramente com IA. Escala sem equipe.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODELO 3 -->
+    <div class="model-card">
+      <div class="model-header">
+        <span class="model-index">03</span>
+        <div class="model-icon icon-blue">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="model-title-block">
+          <h3>Agência de Prospecção e Vendas B2B</h3>
+          <span>Geração de reuniões qualificadas em escala</span>
+        </div>
+        <div class="model-metric">
+          <span class="value">R$ 100–500</span>
+          <span class="label">por reunião gerada</span>
+        </div>
+        <button class="model-toggle">&#8964;</button>
+      </div>
+      <div class="model-body">
+        <div class="model-body-inner">
+          <div class="model-section">
+            <h4>O problema que resolve</h4>
+            <p>Empresas que vendem para outras empresas (B2B) gastam fortunas tentando gerar oportunidades de venda. O processo de prospecção ativa é lento, manual e depende de pessoas. Claude é excepcionalmente bom em todas as etapas desse processo.</p>
+            <ul class="point-list">
+              <li>Pesquisa e identifica empresas no setor alvo, com nome do decisor e contexto específico</li>
+              <li>Escreve mensagens de abordagem personalizadas — não spam, mas conteúdo relevante para cada empresa</li>
+              <li>Automação de follow-up via N8n: acompanha quem não respondeu e reenvia em intervalos estratégicos</li>
+            </ul>
+          </div>
+          <div class="model-section">
+            <h4>Modelo de cobrança diferenciado</h4>
+            <p>Em vez de vender um serviço de marketing, a ASev7n cobra por resultado — por reunião qualificada entregue. Isso elimina resistência de compra e alinha os interesses.</p>
+            <ul class="point-list">
+              <li>Prompts especializados por nicho: dentista, escritório de advocacia, e-commerce, e outros</li>
+              <li>O cliente só paga quando uma reunião real acontece — modelo de risco compartilhado</li>
+              <li>Claude trabalha 24 horas por dia — escala sem equipe adicional</li>
+            </ul>
+            <div class="metric-box">
+              <div class="mval">R$ 100–500</div>
+              <div class="mdesc">por reunião qualificada. 20 reuniões/mês = R$ 2.000–10.000 por cliente atendido.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODELO 5 -->
+    <div class="model-card">
+      <div class="model-header">
+        <span class="model-index">04</span>
+        <div class="model-icon icon-blue">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        </div>
+        <div class="model-title-block">
+          <h3>Agência de Reaproveitamento de Conteúdo</h3>
+          <span>Transformar vídeos longos em conteúdo para todas as plataformas</span>
+        </div>
+        <div class="model-metric">
+          <span class="value">R$ 2–5K</span>
+          <span class="label">por criador / mês</span>
+        </div>
+        <button class="model-toggle">&#8964;</button>
+      </div>
+      <div class="model-body">
+        <div class="model-body-inner">
+          <div class="model-section">
+            <h4>O problema que resolve</h4>
+            <p>Criadores de conteúdo passam horas produzindo um único vídeo. Esse conteúdo pode — e deveria — se transformar em dezenas de peças para Reels, TikTok, LinkedIn, newsletter e mais. Fazer isso manualmente é inviável.</p>
+            <ul class="point-list">
+              <li>Claude lê a transcrição completa, entende o contexto e identifica os trechos mais impactantes</li>
+              <li>Gera cortes curtos, posts, carrosséis e newsletters respeitando o tom de voz do criador</li>
+              <li>Automação detecta novos vídeos publicados e dispara o processo automaticamente</li>
+            </ul>
+          </div>
+          <div class="model-section">
+            <h4>Entregável e diferencial</h4>
+            <ul class="point-list">
+              <li>A cada vídeo: 10 cortes curtos, 5 posts escritos e 1 newsletter gerados com Claude</li>
+              <li>Diferencial competitivo: prompts treinados para identificar o que tem potencial de viralizar</li>
+              <li>O criador paga porque o resultado é direto — mais alcance, mais tempo livre</li>
+            </ul>
+            <div class="metric-box">
+              <div class="mval">R$ 2–5K / mês</div>
+              <div class="mdesc">por criador. 5 clientes a R$ 2K = R$ 10.000/mês. Operação por uma pessoa.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODELO 6 -->
+    <div class="model-card">
+      <div class="model-header">
+        <span class="model-index">05</span>
+        <div class="model-icon icon-blue">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </div>
+        <div class="model-title-block">
+          <h3>Agência de Conexão Marcas x Criadores</h3>
+          <span>Intermediação inteligente no mercado de influência</span>
+        </div>
+        <div class="model-metric">
+          <span class="value">15–20%</span>
+          <span class="label">comissão por contrato</span>
+        </div>
+        <button class="model-toggle">&#8964;</button>
+      </div>
+      <div class="model-body">
+        <div class="model-body-inner">
+          <div class="model-section">
+            <h4>O mercado</h4>
+            <p>O marketing de influência no Brasil é um mercado gigante. Há milhares de criadores crescendo e marcas constantemente buscando parceiros relevantes. O problema: encontrar o match certo é trabalhoso e a maioria das agências grandes não atende criadores médios.</p>
+            <ul class="point-list">
+              <li>Claude analisa perfis de criadores, audiência e nicho em profundidade</li>
+              <li>Identifica marcas com potencial de match e escreve propostas de parceria com dados concretos</li>
+              <li>Gera o Media Kit do criador automaticamente — estatísticas, exemplos e proposta</li>
+            </ul>
+          </div>
+          <div class="model-section">
+            <h4>Como funciona a receita</h4>
+            <ul class="point-list">
+              <li>A ASev7n negocia o contrato entre marca e criador</li>
+              <li>Criador aprova, executa o conteúdo, a marca paga</li>
+              <li>A ASev7n fica com 15–20% do valor do contrato</li>
+            </ul>
+            <div class="metric-box">
+              <div class="mval">R$ 1.500+</div>
+              <div class="mdesc">por contrato fechado (base: patrocínio de R$ 10K). Sem estoque, sem produto, sem equipe.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODELO 7 -->
+    <div class="model-card">
+      <div class="model-header">
+        <span class="model-index">06</span>
+        <div class="model-icon icon-blue">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="model-title-block">
+          <h3>Agência de Atendimento no WhatsApp com IA</h3>
+          <span>Agentes que atendem, qualificam e vendem 24h por dia</span>
+        </div>
+        <div class="model-metric">
+          <span class="value">R$ 1–3K</span>
+          <span class="label">por agente / mês</span>
+        </div>
+        <button class="model-toggle">&#8964;</button>
+      </div>
+      <div class="model-body">
+        <div class="model-body-inner">
+          <div class="model-section">
+            <h4>O maior canal do Brasil</h4>
+            <p>95% das empresas no Brasil usam o WhatsApp como canal principal de comunicação. São 22 milhões de empresas. A maioria atende mal: demora, perde clientes à noite e nos fins de semana, e não converte conversa em venda.</p>
+            <ul class="point-list">
+              <li>Claude responde na hora, a qualquer hora, com naturalidade — sem parecer um bot</li>
+              <li>Agenda consultas, tira dúvidas, qualifica leads e realiza vendas diretamente no WhatsApp</li>
+              <li>Integração com Google Calendar, CRM e sistemas da empresa via N8n</li>
+              <li>Um dermatologista que cobra R$ 400 por consulta e ganha 10 consultas extras por semana: +R$ 4.000/semana — o agente se paga no primeiro mês</li>
+            </ul>
+          </div>
+          <div class="model-section">
+            <h4>Modelos de agente e receita</h4>
+            <ul class="point-list">
+              <li>Agente de suporte: responde dúvidas e direciona informações</li>
+              <li>Agente de qualificação: filtra e classifica leads antes de passar à equipe</li>
+              <li>Agente de agendamento: integrado com a agenda da empresa</li>
+              <li>Agente de vendas: fecha negócios diretamente no WhatsApp</li>
+            </ul>
+            <div class="metric-box">
+              <div class="mval">R$ 10K / mês</div>
+              <div class="mdesc">com 10 clientes a R$ 1.000/mês. Receita recorrente — os clientes não cancelam quando o agente gera resultado.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODELO 4 — FOCO ESTRATÉGICO, POR ÚLTIMO -->
+    <div class="model-card red-accent featured">
+      <div class="model-header">
+        <span class="model-index">07</span>
+        <div class="model-icon icon-red">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </div>
+        <div class="model-title-block">
+          <h3>Agência de Implementacao de IA em Empresas</h3>
+          <span>O modelo de maior impacto e potencial de escala — foco do start da ASev7n</span>
+        </div>
+        <div class="model-metric">
+          <span class="value">R$ 5–10K</span>
+          <span class="label">por projeto</span>
+        </div>
+        <button class="model-toggle">&#8964;</button>
+      </div>
+      <div class="model-body">
+        <div class="model-body-inner">
+          <div class="model-section">
+            <h4>Por que este é o modelo central da ASev7n</h4>
+            <p>A maioria das empresas sabe que precisa usar IA. Veem todo mundo falando sobre o assunto. Mas não têm ideia de como implementar na prática. A ASev7n entra nessa lacuna como parceiro de implementação — e esse papel se tornará cada vez mais valioso conforme a tecnologia avança.</p>
+            <p>Este modelo é comparável ao que aconteceu quando os computadores chegaram nas empresas: havia demanda enorme por alguém que simplesmente instalasse, configurasse e treinasse as pessoas. Hoje, a mesma oportunidade existe com agentes de IA.</p>
+            <ul class="point-list">
+              <li>Diagnóstico completo dos processos da empresa — mapeamento de tudo que é repetitivo</li>
+              <li>Implementação de agentes via N8n + Claude em atendimento, relatórios, e-mails, CRM, agenda</li>
+              <li>Treinamento da equipe, documentação e manuais — o que garante que a empresa continue usando depois</li>
+              <li>Possibilidade de cobrança por implementação presencial, com valor mais alto</li>
+            </ul>
+          </div>
+          <div class="model-section">
+            <h4>Potencial de crescimento no longo prazo</h4>
+            <p>Este modelo tem uma característica única: cada implementação bem-sucedida vira referência e gera novos clientes. Conforme a ASev7n acumula casos de uso em setores diferentes, o produto fica mais preciso e o diferencial mais difícil de replicar.</p>
+            <ul class="point-list">
+              <li>Empresas pagam com facilidade R$ 5.000–10.000 por um projeto de implementação</li>
+              <li>Se a implementação economiza 20 horas/semana da equipe = 80 horas/mês — o custo se paga no primeiro mês</li>
+              <li>O serviço pode evoluir para contrato de manutenção e otimização contínua — receita recorrente</li>
+              <li>A ASev7n como parceiro estratégico de IA das empresas, não apenas executor pontual</li>
+            </ul>
+            <div class="metric-box" style="grid-column:1/-1;">
+              <div class="mval">R$ 5K–10K</div>
+              <div class="mdesc">por projeto de implementação. Potencial de contrato recorrente de manutenção após a entrega. Este é o modelo que posiciona a ASev7n como empresa de tecnologia — não apenas prestadora de serviço.</div>
+            </div>
+          </div>
+          <div class="full-width-section model-section">
+            <h4>Estratégia de entrada e escala</h4>
+            <p style="margin-bottom:14px;">Por que este modelo é o ponto de partida ideal para a ASev7n:</p>
+            <ul class="point-list">
+              <li>Ticket mais alto entre todos os modelos — resultado financeiro rápido com poucos clientes</li>
+              <li>Cada implementação é um laboratório — a ASev7n aprende, refina e melhora os processos internos</li>
+              <li>Cria relacionamento de longo prazo com empresas, abrindo porta para outros modelos (WhatsApp, SaaS, conteúdo)</li>
+              <li>Diferencial humano é central aqui: os sócios da ASev7n com atributos únicos — negociação, tecnologia, relacionamento — tornam cada entrega mais sólida do que qualquer concorrente operando sozinho</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /model-grid -->
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<div class="cta-section reveal" id="contato">
+  <h2>A ASev7n está sendo construída agora.</h2>
+  <p>Este é o momento de se posicionar. A tecnologia está pronta, o mercado está aberto e a estrutura está sendo montada com cada sócio trazendo o que ninguém mais traz.</p>
+  <a href="/cdn-cgi/l/email-protection#2a4945445e4b5e456a4b594f5c1d4404494547" class="btn-primary">Entrar em contato</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="font-size:1.1rem;">
+    <span class="a">A</span><span class="s">S</span><span class="e">e</span><span class="v">v</span><span>7</span><span class="e">n</span>
+  </div>
+  <p>Apresentação confidencial — uso restrito aos sócios</p>
+</footer>
+
+<script nonce="asev7n2025">
+  // SECURITY: Event listeners via JS instead of inline onclick handlers
+  document.addEventListener('DOMContentLoaded', function () {
+
+    // ── Card accordion ──────────────────────────────────────────────────
+    document.querySelectorAll('.model-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var isOpen = card.classList.contains('open');
+        document.querySelectorAll('.model-card').forEach(function (c) {
+          c.classList.remove('open');
+        });
+        if (!isOpen) card.classList.add('open');
+      });
+    });
+
+    // ── Reveal on scroll ─────────────────────────────────────────────────
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(function (el) {
+      observer.observe(el);
+    });
+  });
+</script>
+</body>
+</html>
